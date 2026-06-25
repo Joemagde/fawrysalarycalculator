@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZERS6ZE0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JZERS6ZE0X');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egyptian Net Salary Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f5f0; --surface:#ebebе6; --card:#e8e8e3; --border:#d4d4cc;
+    --gold:#0070ba; --gold-light:#0085d4; --gold-dim:rgba(0,112,186,0.12);
+    --red:#c0392b; --green:#0070ba; --blue:#2d6bc4; --blue-dim:rgba(45,107,196,0.10);
+    --purple:#7c5cbf; --purple-dim:rgba(124,92,191,0.10);
+    --text:#111111; --muted:#555550; --accent:#2d6bc4;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:#f5f5f0; color:#111111;
+    font-family:'IBM Plex Sans',sans-serif;
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; padding:40px 16px 60px;
+  }
+  body::before {
+    content:''; position:fixed; top:-200px; left:50%;
+    transform:translateX(-50%); width:700px; height:400px;
+    background:radial-gradient(ellipse at center,rgba(255,204,0,0.12) 0%,transparent 70%);
+    pointer-events:none; z-index:0;
+  }
+  header { text-align:center; margin-bottom:36px; position:relative; z-index:1; }
+  .badge {
+    display:inline-block; font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:3px; color:var(--gold); text-transform:uppercase;
+    border:1px solid rgba(0,112,186,0.50); padding:4px 14px;
+    border-radius:2px; margin-bottom:16px;
+  }
+  h1 { font-family:'Playfair Display',serif; font-size:clamp(24px,5vw,40px); font-weight:700; color:#111111; line-height:1.15; }
+  h1 span { color:#111111; }
+  .author { margin-top:6px; font-size:12px; font-weight:300; color:var(--muted); letter-spacing:0.3px; }
+  .subtitle { margin-top:4px; font-size:13px; color:var(--muted); letter-spacing:0.5px; }
+  .fawry-logo-wrap {
+    margin-bottom: 20px;
+  }
+  .fawry-logo {
+    height: 52px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+
+  .container { width:100%; max-width:660px; position:relative; z-index:1; }
+
+  /* ── 3-tab switcher ── */
+  .mode-switcher {
+    display:flex; gap:4px; background:#deded8;
+    border:1px solid #c8c8c0; border-radius:10px; padding:4px; margin-bottom:20px;
+  }
+  .mode-btn {
+    flex:1; padding:11px 6px; border-radius:7px; border:none;
+    background:transparent; color:#888882; font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:0.8px; cursor:pointer; transition:all 0.22s;
+    text-transform:uppercase; line-height:1.5; text-align:center; font-weight:700;
+  }
+  .mode-btn .mode-arrow { display:block; font-size:15px; margin-bottom:2px; letter-spacing:0; }
+  .mode-btn.gold-active   { background:#ffffff; border:1px solid #c8c8c0; color:var(--gold); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+  .mode-btn.blue-active   { background:#ffffff; border:1px solid #c8c8c0; color:var(--blue); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+  .mode-btn.purple-active { background:#ffffff; border:1px solid #c8c8c0; color:var(--purple); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+
+  /* ── Input card ── */
+  .input-card {
+    background:#e8e8e3; border:1px solid #d0d0c8;
+    border-radius:12px; padding:28px 28px 24px; margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  }
+  .input-label {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:2px;
+    color:#0070ba; text-transform:uppercase; margin-bottom:12px; display:block;
+  }
+  .input-label.blue   { color:var(--blue); }
+  .input-label.purple { color:var(--purple); }
+
+  .input-wrapper {
+    display:flex; align-items:center; background:#f0f0eb;
+    border:1px solid #c8c8c0; border-radius:8px; overflow:hidden;
+    transition:border-color 0.2s,box-shadow 0.2s;
+  }
+  .input-wrapper.gf:focus-within { border-color:var(--gold);   box-shadow:0 0 0 3px rgba(46,125,82,0.12); }
+  .input-wrapper.bf:focus-within { border-color:var(--blue);   box-shadow:0 0 0 3px rgba(45,107,196,0.12); }
+  .input-wrapper.pf:focus-within { border-color:var(--purple); box-shadow:0 0 0 3px rgba(124,92,191,0.12); }
+
+  .cur {
+    padding:0 18px; font-family:'IBM Plex Mono',monospace; font-size:14px;
+    color:#0070ba; border-right:1px solid #c8c8c0; height:56px;
+    display:flex; align-items:center; white-space:nowrap;
+  }
+  .cur.blue   { color:var(--blue); }
+  .cur.purple { color:var(--purple); }
+
+  input[type="number"] {
+    flex:1; background:transparent; border:none; outline:none;
+    color:#111111; font-family:'IBM Plex Mono',monospace;
+    font-size:22px; padding:0 20px; height:56px; width:100%;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; }
+
+  .toggle-row { display:flex; gap:10px; margin-top:18px; }
+  .toggle-btn {
+    flex:1; padding:10px; border-radius:6px; border:1px solid #c8c8c0;
+    background:#f0f0eb; color:#888882; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:1px; cursor:pointer; transition:all 0.2s; text-transform:uppercase;
+  }
+  .toggle-btn.active { background:rgba(0,112,186,0.10); border-color:#0070ba; color:#0070ba; }
+
+  .calc-btn {
+    width:100%; margin-top:22px; padding:16px; background:#0070ba;
+    color:#ffffff; border:none; border-radius:8px; font-family:'IBM Plex Mono',monospace;
+    font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    cursor:pointer; font-weight:500; transition:all 0.2s;
+  }
+  .calc-btn.blue-btn   { background:var(--blue);   color:#fff; }
+  .calc-btn.purple-btn { background:var(--purple);  color:#fff; }
+  .calc-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .calc-btn:active { transform:translateY(0); }
+
+  /* ── Results ── */
+  .results { display:none; flex-direction:column; gap:12px; animation:fadeUp 0.4s ease; }
+  .results.visible { display:flex; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px;
+    color:#888882; text-transform:uppercase; margin-bottom:4px; padding-left:2px;
+  }
+  .breakdown-card { background:#e8e8e3; border:1px solid #d0d0c8; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.05); }
+  .breakdown-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 20px; border-bottom:1px solid #d8d8d0; transition:background 0.15s;
+  }
+  .breakdown-row:last-child { border-bottom:none; }
+  .breakdown-row:hover { background:rgba(0,0,0,0.02); }
+  .row-label { font-size:13px; color:#444440; }
+  .row-sub { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#888882; margin-top:2px; }
+  .row-amount { font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:500; }
+  .row-amount.ded  { color:var(--red); }
+  .row-amount.neut { color:#111111; }
+  .row-amount.pos  { color:var(--green); }
+  .row-amount.purp { color:var(--purple); }
+
+  .top-row {
+    background:rgba(0,0,0,0.03); padding:16px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid #d8d8d0;
+  }
+  .top-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; color:#111111; text-transform:uppercase; }
+  .top-value { font-family:'IBM Plex Mono',monospace; font-size:16px; color:#111111; }
+
+  /* Hero cards */
+  .net-card {
+    background:linear-gradient(135deg,#e8f3fc 0%,#dbedf8 100%);
+    border:1px solid rgba(0,112,186,0.25); border-radius:12px;
+    padding:28px 24px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,112,186,0.10);
+  }
+  .net-card::before {
+    content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:300px; height:150px;
+    background:radial-gradient(ellipse,rgba(0,112,186,0.08) 0%,transparent 70%);
+  }
+  .gross-card {
+    background:linear-gradient(135deg,#e8eef8 0%,#dfe8f5 100%);
+    border:1px solid rgba(45,107,196,0.25); border-radius:12px;
+    padding:28px 24px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 2px 8px rgba(45,107,196,0.08);
+  }
+  .gross-card::before {
+    content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:300px; height:150px;
+    background:radial-gradient(ellipse,rgba(45,107,196,0.08) 0%,transparent 70%);
+  }
+  .emergency-card {
+    background:linear-gradient(135deg,#f0ecfa 0%,#e8e2f5 100%);
+    border:1px solid rgba(124,92,191,0.25); border-radius:12px;
+    padding:28px 24px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 2px 8px rgba(124,92,191,0.08);
+  }
+  .emergency-card::before {
+    content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:300px; height:150px;
+    background:radial-gradient(ellipse,rgba(124,92,191,0.08) 0%,transparent 70%);
+  }
+
+  .hero-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; opacity:0.75; margin-bottom:10px; }
+  .hero-label.green  { color:#0070ba;  }
+  .hero-label.blue   { color:var(--blue);   }
+  .hero-label.purple { color:var(--purple); }
+  .hero-amount { font-family:'Playfair Display',serif; font-size:clamp(30px,8vw,50px); font-weight:700; letter-spacing:-1px; }
+  .hero-amount.green  { color:#0070ba;  }
+  .hero-amount.blue   { color:var(--blue);   }
+  .hero-amount.purple { color:var(--purple); }
+  .hero-cur { font-family:'IBM Plex Mono',monospace; font-size:16px; opacity:0.6; margin-right:4px; }
+  .hero-sub { margin-top:8px; font-size:12px; opacity:0.55; color:#111111; }
+
+  /* Bar */
+  .summary-bar { display:flex; gap:1px; height:6px; border-radius:4px; overflow:hidden; margin:20px 0 8px; }
+  .bar-net    { background:#0070ba; }
+  .bar-si     { background:#b07d2a; }
+  .bar-tax    { background:var(--red); }
+  .bar-martyr { background:#7a7aaa; }
+  .bar-legend { display:flex; gap:16px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#888882; }
+  .legend-item { display:flex; align-items:center; gap:6px; }
+  .legend-dot  { width:8px; height:8px; border-radius:2px; }
+
+  /* Bracket info */
+  .bracket-info {
+    background:#e8e8e3; border:1px solid #d0d0c8; border-left:3px solid var(--accent);
+    border-radius:8px; padding:14px 18px; font-size:12px; color:#555550; line-height:1.8;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
+  .bracket-info strong { color:#111111; }
+  .bracket-badge {
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px;
+    letter-spacing:1px; padding:2px 8px; border-radius:4px; margin-bottom:6px;
+    background:rgba(45,107,196,0.10); color:var(--blue); border:1px solid rgba(45,107,196,0.25);
+  }
+
+  /* Emergency steps */
+  .steps-card {
+    background:#e8e8e3; border:1px solid #d0d0c8;
+    border-left:3px solid var(--purple); border-radius:8px;
+    padding:16px 18px; font-size:12px; color:#555550; line-height:1.9;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
+  .steps-card strong { color:#111111; }
+  .step-num {
+    display:inline-block; width:20px; height:20px; background:var(--purple-dim);
+    color:var(--purple); border-radius:50%; text-align:center; line-height:20px;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; margin-right:6px;
+  }
+
+  .disclaimer { margin-top:20px; font-size:11px; color:#888882; text-align:center; line-height:1.6; }
+
+  /* ── Allowance section inside input card ── */
+  .allowance-section {
+    margin-top:18px; border-top:1px solid #d0d0c8; padding-top:16px;
+  }
+  .allowance-section-header {
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+  }
+  .allowance-toggle {
+    display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+  }
+  .allowance-toggle input[type="checkbox"] { display:none; }
+  .allowance-toggle-track {
+    width:36px; height:20px; background:#c8c8c0; border-radius:10px;
+    position:relative; transition:background 0.2s; flex-shrink:0;
+  }
+  .allowance-toggle-track::after {
+    content:''; position:absolute; top:3px; left:3px;
+    width:14px; height:14px; background:#fff; border-radius:50%;
+    transition:transform 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  }
+  .allowance-toggle.on .allowance-toggle-track { background:#c47a1a; }
+  .allowance-toggle.on .allowance-toggle-track::after { transform:translateX(16px); }
+  .allowance-toggle-label {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1.5px;
+    color:#888882; text-transform:uppercase;
+  }
+  .allowance-toggle.on .allowance-toggle-label { color:#c47a1a; }
+  .allowance-total-badge {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500;
+    color:#c47a1a; background:rgba(196,122,26,0.10);
+    border:1px solid rgba(196,122,26,0.25); border-radius:4px;
+    padding:3px 10px; display:none;
+  }
+  .allowance-fields { display:none; flex-direction:column; gap:8px; }
+  .allowance-fields.open { display:flex; }
+  .allowance-row-item {
+    display:flex; gap:8px; align-items:center;
+  }
+  .allowance-row-item input[type="text"] {
+    flex:1.5; background:#f0f0eb; border:1px solid #c8c8c0; border-radius:6px;
+    padding:9px 12px; font-family:'IBM Plex Sans',sans-serif; font-size:13px;
+    color:#111; outline:none; transition:border-color 0.2s; height:40px;
+  }
+  .allowance-row-item input[type="text"]:focus { border-color:#c47a1a; box-shadow:0 0 0 2px rgba(196,122,26,0.12); }
+  .allowance-row-item .allowance-amt-wrap {
+    flex:1; display:flex; align-items:center; background:#f0f0eb;
+    border:1px solid #c8c8c0; border-radius:6px; overflow:hidden; height:40px;
+    transition:border-color 0.2s;
+  }
+  .allowance-row-item .allowance-amt-wrap:focus-within { border-color:#c47a1a; box-shadow:0 0 0 2px rgba(196,122,26,0.12); }
+  .allowance-row-item .allowance-amt-wrap span {
+    padding:0 10px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:#c47a1a; border-right:1px solid #c8c8c0; white-space:nowrap;
+  }
+  .allowance-row-item .allowance-amt-wrap input[type="number"] {
+    flex:1; height:40px; font-size:14px; padding:0 10px;
+  }
+  .allowance-remove {
+    width:30px; height:30px; border-radius:5px; border:1px solid #c8c8c0;
+    background:#f0f0eb; color:#888882; font-size:16px; cursor:pointer; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; line-height:1; transition:all 0.15s;
+  }
+  .allowance-remove:hover { background:#fde8e8; border-color:#e05a4e; color:#e05a4e; }
+  .add-allowance-btn {
+    width:100%; padding:8px; border-radius:6px; border:1px dashed rgba(196,122,26,0.4);
+    background:rgba(196,122,26,0.04); color:#c47a1a; font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:1.5px; cursor:pointer; transition:all 0.2s;
+    text-transform:uppercase; margin-top:2px;
+  }
+  .add-allowance-btn:hover { background:rgba(196,122,26,0.10); border-color:#c47a1a; }
+  /* Allowance line in results */
+  .row-amount.ora { color:#c47a1a; }
+
+  /* ── Variable Pay section ── */
+  .variable-section {
+    margin-top:14px; border-top:1px solid #d0d0c8; padding-top:14px;
+  }
+  .variable-section-header {
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+  }
+  .variable-toggle {
+    display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+  }
+  .variable-toggle-track {
+    width:36px; height:20px; background:#c8c8c0; border-radius:10px;
+    position:relative; transition:background 0.2s; flex-shrink:0;
+  }
+  .variable-toggle-track::after {
+    content:''; position:absolute; top:3px; left:3px;
+    width:14px; height:14px; background:#fff; border-radius:50%;
+    transition:transform 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  }
+  .variable-toggle.on .variable-toggle-track { background:#7c5cbf; }
+  .variable-toggle.on .variable-toggle-track::after { transform:translateX(16px); }
+  .variable-toggle-label {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1.5px;
+    color:#888882; text-transform:uppercase;
+  }
+  .variable-toggle.on .variable-toggle-label { color:#7c5cbf; }
+  .variable-badge {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500;
+    color:#7c5cbf; background:rgba(124,92,191,0.10);
+    border:1px solid rgba(124,92,191,0.25); border-radius:4px;
+    padding:3px 10px; display:none;
+  }
+  .variable-fields { display:none; flex-direction:column; gap:10px; }
+  .variable-fields.open { display:flex; }
+  .variable-pct-row {
+    display:flex; align-items:center; gap:8px;
+  }
+  .variable-pct-wrap {
+    display:flex; align-items:center; background:#f0f0eb;
+    border:1px solid #c8c8c0; border-radius:6px; overflow:hidden; height:40px;
+    transition:border-color 0.2s; flex:1;
+  }
+  .variable-pct-wrap:focus-within { border-color:#7c5cbf; box-shadow:0 0 0 2px rgba(124,92,191,0.12); }
+  .variable-pct-wrap span {
+    padding:0 12px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    color:#7c5cbf; border-right:1px solid #c8c8c0; white-space:nowrap;
+  }
+  .variable-pct-wrap input[type="number"] {
+    flex:1; height:40px; font-size:15px; padding:0 12px;
+  }
+  .variable-month-btns {
+    display:flex; gap:6px;
+  }
+  .var-month-btn {
+    flex:1; padding:9px 4px; border-radius:6px; border:1px solid #c8c8c0;
+    background:#f0f0eb; color:#888882; font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:0.5px; cursor:pointer; transition:all 0.2s;
+    text-transform:uppercase; text-align:center; line-height:1.4;
+  }
+  .var-month-btn.active {
+    background:rgba(124,92,191,0.10); border-color:#7c5cbf; color:#7c5cbf;
+  }
+  .variable-info-box {
+    background:rgba(124,92,191,0.06); border:1px solid rgba(124,92,191,0.18);
+    border-radius:6px; padding:10px 12px;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; color:#7c5cbf; line-height:1.7;
+  }
+  .row-amount.purp2 { color:#7c5cbf; }
+
+  /* ── Variable Pay section ── */
+  .var-section {
+    margin-top:18px; border-top:1px solid #d0d0c8; padding-top:16px;
+  }
+  .var-section-header {
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+  }
+  .var-toggle {
+    display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+  }
+  .var-toggle-track {
+    width:36px; height:20px; background:#c8c8c0; border-radius:10px;
+    position:relative; transition:background 0.2s; flex-shrink:0;
+  }
+  .var-toggle-track::after {
+    content:''; position:absolute; top:3px; left:3px;
+    width:14px; height:14px; background:#fff; border-radius:50%;
+    transition:transform 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  }
+  .var-toggle.on .var-toggle-track { background:#7c5cbf; }
+  .var-toggle.on .var-toggle-track::after { transform:translateX(16px); }
+  .var-toggle-label {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1.5px;
+    color:#888882; text-transform:uppercase;
+  }
+  .var-toggle.on .var-toggle-label { color:#7c5cbf; }
+  .var-badge {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500;
+    color:#7c5cbf; background:rgba(124,92,191,0.10);
+    border:1px solid rgba(124,92,191,0.25); border-radius:4px;
+    padding:3px 10px; display:none;
+  }
+  .var-fields { display:none; flex-direction:column; gap:12px; }
+  .var-fields.open { display:flex; }
+  .var-pct-row {
+    display:flex; align-items:center; gap:10px;
+  }
+  .var-pct-row label {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7c5cbf;
+    letter-spacing:1px; text-transform:uppercase; white-space:nowrap; flex-shrink:0;
+  }
+  .var-pct-wrap {
+    display:flex; align-items:center; background:#f0f0eb;
+    border:1px solid #c8c8c0; border-radius:6px; overflow:hidden; height:40px;
+    transition:border-color 0.2s; flex:1;
+  }
+  .var-pct-wrap:focus-within { border-color:#7c5cbf; box-shadow:0 0 0 2px rgba(124,92,191,0.12); }
+  .var-pct-wrap input[type="number"] {
+    flex:1; height:40px; font-size:16px; padding:0 12px; background:transparent;
+    border:none; outline:none; color:#111; font-family:'IBM Plex Mono',monospace;
+  }
+  .var-pct-unit {
+    padding:0 12px; font-family:'IBM Plex Mono',monospace; font-size:13px;
+    color:#7c5cbf; border-left:1px solid #c8c8c0; height:40px;
+    display:flex; align-items:center;
+  }
+  .var-month-btns {
+    display:flex; gap:6px;
+  }
+  .var-month-btn {
+    flex:1; padding:9px 4px; border-radius:6px; border:1px solid #c8c8c0;
+    background:#f0f0eb; color:#888882; font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:0.8px; cursor:pointer; transition:all 0.2s;
+    text-transform:uppercase; text-align:center; line-height:1.4;
+  }
+  .var-month-btn.active {
+    background:rgba(124,92,191,0.10); border-color:#7c5cbf; color:#7c5cbf;
+  }
+  .var-info-box {
+    background:rgba(124,92,191,0.06); border:1px solid rgba(124,92,191,0.18);
+    border-radius:6px; padding:10px 14px; font-size:11px; color:#555550; line-height:1.7;
+  }
+  .var-info-box strong { color:#7c5cbf; }
+  /* Variable pay lines in results */
+  .row-amount.purp2 { color:#7c5cbf; }
+  .row-amount.held  { color:#888882; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="fawry-logo-wrap">
+    <img src="data:image/png;base64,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" alt="Fawry" class="fawry-logo"/>
+  </div>
+  <div class="badge">HR · Law 7/2024 Tax · 2026 SI Rates</div>
+  <h1>Salary <span>Calculator</span></h1>
+  <p class="author">By Youssef Magdy</p>
+  <p class="subtitle">Social Insurance · Income Tax · Martyr Fund</p>
+</header>
+
+<div class="container">
+
+  <!-- ── 3-tab switcher ── -->
+  <div class="mode-switcher">
+    <button class="mode-btn gold-active" id="modeGross" onclick="switchMode('gross')">
+      <span class="mode-arrow">↓</span>Gross → Net
+    </button>
+    <button class="mode-btn" id="modeNet" onclick="switchMode('net')">
+      <span class="mode-arrow">↑</span>Net → Gross
+    </button>
+
+  </div>
+
+  <!-- ════════════════════════════════════
+       TAB 1 · GROSS → NET
+  ════════════════════════════════════ -->
+  <div id="panelGross">
+    <div class="input-card">
+      <label class="input-label">Gross Monthly Salary</label>
+      <div class="input-wrapper gf">
+        <div class="cur">EGP</div>
+        <input type="number" id="grossInput" placeholder="0" min="0" step="100"/>
+      </div>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="btnEmployee" onclick="setEmpMode('employee')">Employee View</button>
+        <button class="toggle-btn" id="btnEmployer" onclick="setEmpMode('employer')">+ Employer Cost</button>
+      </div>
+
+      <!-- Allowance section -->
+      <div class="allowance-section">
+        <div class="allowance-section-header">
+          <div class="allowance-toggle" id="gAllowanceToggle" onclick="toggleAllowances('g')">
+            <div class="allowance-toggle-track"></div>
+            <span class="allowance-toggle-label">Allowances</span>
+          </div>
+          <span class="allowance-total-badge" id="gAllowanceBadge">EGP 0.00</span>
+        </div>
+        <div class="allowance-fields" id="gAllowanceFields">
+          <div id="gAllowanceList"></div>
+          <button class="add-allowance-btn" onclick="addAllowanceRow('g')">＋ Add Allowance</button>
+        </div>
+      </div>
+
+      <!-- Variable Pay section -->
+      <div class="variable-section">
+        <div class="variable-section-header">
+          <div class="variable-toggle" id="varToggle" onclick="toggleVariable()">
+            <div class="variable-toggle-track"></div>
+            <span class="variable-toggle-label">Variable Pay</span>
+          </div>
+          <span class="variable-badge" id="varBadge">10%</span>
+        </div>
+        <div class="variable-fields" id="varFields">
+          <div class="variable-pct-row">
+            <div class="variable-pct-wrap">
+              <span>Held-back %</span>
+              <input type="number" id="varPct" placeholder="10" min="1" max="99" step="1" value="10"
+                oninput="updateVarBadge()"/>
+            </div>
+            <div class="variable-pct-wrap" style="flex:0.6;">
+              <span># Months</span>
+              <input type="number" id="varMonths" placeholder="3" min="2" max="12" step="1" value="3"
+                oninput="updateVarBadge()"/>
+            </div>
+          </div>
+          <div class="variable-month-btns" id="varMonthBtns"></div>
+          <div class="variable-info-box" id="varInfoBox">—</div>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculateGrossToNet()">▶ Calculate Net Salary</button>
+    </div>
+
+    <div class="results" id="resultsGross">
+      <div class="section-title">Deductions Breakdown</div>
+      <div class="breakdown-card">
+        <div class="top-row">
+          <span class="top-label">Gross Salary</span>
+          <span class="top-value" id="rGross">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Employee Social Insurance</div><div class="row-sub" id="rSINote">11% of insurable wages</div></div>
+          <span class="row-amount ded" id="rSI">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Income Tax</div><div class="row-sub" id="rTaxNote">Law 7/2024 conditional brackets</div></div>
+          <span class="row-amount ded" id="rTax">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Martyr &amp; Injured Fund</div><div class="row-sub">0.05% of gross salary</div></div>
+          <span class="row-amount ded" id="rMartyr">—</span>
+        </div>
+        <div class="breakdown-row" id="rAllowanceRow" style="display:none;">
+          <div><div class="row-label">Non-Taxable Allowances</div><div class="row-sub" id="rAllowanceSub">added directly to net</div></div>
+          <span class="row-amount ora" id="rAllowanceAmt">—</span>
+        </div>
+        <div class="breakdown-row" id="rVarHeldRow" style="display:none;">
+          <div><div class="row-label" id="rVarHeldLabel">Variable Pay (held back)</div><div class="row-sub" id="rVarHeldSub">net after tax, no SI</div></div>
+          <span class="row-amount purp2" id="rVarHeldAmt">—</span>
+        </div>
+        <div class="breakdown-row" id="rVarPayoutRow" style="display:none;">
+          <div><div class="row-label" id="rVarPayoutLabel">Held-back Payout</div><div class="row-sub" id="rVarPayoutSub">previous months released</div></div>
+          <span class="row-amount purp2" id="rVarPayoutAmt">—</span>
+        </div>
+      </div>
+
+      <div id="employerSection" style="display:none;">
+        <div class="section-title">Employer Contributions</div>
+        <div class="breakdown-card">
+          <div class="breakdown-row">
+            <div><div class="row-label">Employer Social Insurance</div><div class="row-sub">18.75% of insurable wages</div></div>
+            <span class="row-amount neut" id="rEmployerSI">—</span>
+          </div>
+          <div class="breakdown-row">
+            <div><div class="row-label">Total Employer Cost</div><div class="row-sub">Gross + Employer SI + Allowances</div></div>
+            <span class="row-amount neut" id="rTotalCost">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-card" style="padding:20px;">
+        <div class="summary-bar">
+          <div class="bar-net"    id="barNet"    style="flex:1"></div>
+          <div class="bar-si"     id="barSI"     style="flex:0.1"></div>
+          <div class="bar-tax"    id="barTax"    style="flex:0.05"></div>
+          <div class="bar-martyr" id="barMartyr" style="flex:0.005"></div>
+        </div>
+        <div class="bar-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#0070ba"></div>Net Pay</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#e8a84c"></div>Social Ins.</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#e05a4e"></div>Income Tax</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#7a7aaa"></div>Martyr Fund</div>
+        </div>
+      </div>
+
+      <div class="bracket-info" id="rBracketInfo"></div>
+
+      <div class="net-card">
+        <div class="hero-label green">Net Salary</div>
+        <div class="hero-amount green">
+          <span class="hero-cur" style="color:#0070ba">EGP</span><span id="rNet">—</span>
+        </div>
+        <div class="hero-sub" style="color:#0070ba" id="rNetPct">—</div>
+        <div id="rVarNote" style="display:none;margin-top:8px;font-size:11px;color:#7c5cbf;opacity:0.9;font-family:'IBM Plex Mono',monospace;"></div>
+      </div>
+
+      <p class="disclaimer">
+        SI: Law 148/2019 · 2026 rates (min 2,700 / max 16,700 EGP) · Income Tax: Law 7/2024 <br>
+        Martyr Fund: 0.05% of gross. Estimate only — verify with HR Department.
+      </p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       TAB 2 · NET → GROSS
+  ════════════════════════════════════ -->
+  <div id="panelNet" style="display:none;">
+    <div class="input-card">
+      <label class="input-label blue">Desired Net Monthly Salary</label>
+      <div class="input-wrapper bf">
+        <div class="cur blue">EGP</div>
+        <input type="number" id="netInput" placeholder="0" min="0" step="100"/>
+      </div>
+
+      <!-- Allowance section -->
+      <div class="allowance-section">
+        <div class="allowance-section-header">
+          <div class="allowance-toggle" id="nAllowanceToggle" onclick="toggleAllowances('n')">
+            <div class="allowance-toggle-track"></div>
+            <span class="allowance-toggle-label">Allowances</span>
+          </div>
+          <span class="allowance-total-badge" id="nAllowanceBadge">EGP 0.00</span>
+        </div>
+        <div class="allowance-fields" id="nAllowanceFields">
+          <div id="nAllowanceList"></div>
+          <button class="add-allowance-btn" onclick="addAllowanceRow('n')">＋ Add Allowance</button>
+        </div>
+      </div>
+
+      <button class="calc-btn blue-btn" style="margin-top:22px;" onclick="calculateNetToGross()">▶ Calculate Required Gross</button>
+    </div>
+
+    <div class="results" id="resultsNet">
+      <div class="section-title">Gross-Up Breakdown</div>
+      <div class="breakdown-card">
+        <div class="top-row" style="background:rgba(45,107,196,0.06);">
+          <span class="top-label">Required Gross</span>
+          <span class="top-value" id="rnGross" style="color:var(--blue)">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Employee Social Insurance</div><div class="row-sub" id="rnSINote">11% of insurable wages</div></div>
+          <span class="row-amount ded" id="rnSI">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Income Tax</div><div class="row-sub" id="rnTaxNote">Law 7/2024 conditional brackets</div></div>
+          <span class="row-amount ded" id="rnTax">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Martyr &amp; Injured Fund</div><div class="row-sub">0.05% of gross salary</div></div>
+          <span class="row-amount ded" id="rnMartyr">—</span>
+        </div>
+        <div class="breakdown-row" id="rnAllowanceRow" style="display:none;">
+          <div><div class="row-label">Non-Taxable Allowances</div><div class="row-sub" id="rnAllowanceSub">added directly to net</div></div>
+          <span class="row-amount ora" id="rnAllowanceAmt">—</span>
+        </div>
+      </div>
+
+      <div class="section-title">Employer Contributions</div>
+      <div class="breakdown-card">
+        <div class="breakdown-row">
+          <div><div class="row-label">Employer Social Insurance</div><div class="row-sub">18.75% of insurable wages</div></div>
+          <span class="row-amount neut" id="rnEmployerSI">—</span>
+        </div>
+        <div class="breakdown-row">
+          <div><div class="row-label">Total Employer Cost</div><div class="row-sub">Gross + Employer SI + Allowances</div></div>
+          <span class="row-amount neut" id="rnTotalCost">—</span>
+        </div>
+      </div>
+
+      <div class="bracket-info" id="rnBracketInfo"></div>
+
+      <div class="gross-card">
+        <div class="hero-label blue">Required Gross Salary</div>
+        <div class="hero-amount blue">
+          <span class="hero-cur" style="color:var(--blue)">EGP</span><span id="rnGrossHero">—</span>
+        </div>
+        <div class="hero-sub" style="color:var(--blue)" id="rnVerify">—</div>
+        <div id="rnAllowanceNote" style="display:none;margin-top:8px;font-size:12px;color:#c47a1a;opacity:0.9;"></div>
+      </div>
+
+      <p class="disclaimer">
+        SI: Law 148/2019 · 2026 rates (min 2,700 / max 16,700 EGP) · Income Tax: Law 7/2024 <br>
+        Martyr Fund: 0.05% of gross. Estimate only — verify with HR Department.
+      </p>
+    </div>
+  </div>
+
+
+
+</div><!-- /container -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════════
+const SI_MIN       = 2700;
+const SI_MAX       = 16700;
+const EMP_SI_RATE  = 0.11;
+const EMPR_SI_RATE = 0.1875;
+const MARTYR_RATE  = 0.0005;   // 0.05% of gross + allowances
+const PERSONAL_EXP = 20000;    // annual
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+const fmt = n => n.toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const roundDown10 = n => Math.floor(n/10)*10;
+const roundNearest10 = n => Math.round(n/10)*10;
+const capWage = g => Math.max(SI_MIN, Math.min(g, SI_MAX));
+
+// ═══════════════════════════════════════════════════════
+// TAX ENGINE — Law 7/2024 Conditional Brackets
+// ═══════════════════════════════════════════════════════
+function calcAnnualTax(annualNetIncome, useRaw) {
+  const taxable = roundDown10(annualNetIncome);  // للعرض وتحديد الـ model
+  if (taxable <= 0) return {tax:0, model:'Exempt', taxable:0, detail:[]};
+
+  let model, brackets;
+  if      (taxable <= 600000)  { model='A'; brackets=[[0,40000,0],[40000,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]; }
+  else if (taxable <= 700000)  { model='B'; brackets=[[0,55000,.10],[55000,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]; }
+  else if (taxable <= 800000)  { model='C'; brackets=[[0,70000,.15],[70000,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]; }
+  else if (taxable <= 900000)  { model='D'; brackets=[[0,200000,.20],[200000,400000,.225],[400000,Infinity,.25]]; }
+  else if (taxable <= 1200000) { model='E'; brackets=[[0,400000,.225],[400000,Infinity,.25]]; }
+  else                         { model='F'; brackets=[[0,1200000,.25],[1200000,Infinity,.275]]; }
+
+  // useRaw=true → حساب على الرقم الحقيقي (للـ binary search)
+  // useRaw=false → حساب على المقرب (للعرض — السلوك الأصلي)
+  const calcBase = useRaw ? Math.max(annualNetIncome, 0) : taxable;
+  let tax=0, detail=[], remaining=calcBase, prev=0;
+  for(const [from,to,rate] of brackets){
+    const slice = Math.min(remaining, to===Infinity ? remaining : to-from);
+    if(slice<=0) break;
+    const t = slice*rate;
+    tax+=t;
+    if(rate>0) detail.push({from,to:from+slice,rate,tax:t});
+    remaining-=slice; prev=to;
+    if(remaining<=0) break;
+  }
+  return {tax, model, taxable, detail};
+}
+
+// ═══════════════════════════════════════════════════════
+// FULL MONTHLY DEDUCTIONS
+// ═══════════════════════════════════════════════════════
+function deductionsFromGross(g, allowances) {
+  allowances = allowances || 0;
+  const iw      = capWage(g);
+  const empSI   = iw * EMP_SI_RATE;
+  const emprSI  = iw * EMPR_SI_RATE;
+  const martyr  = (g + allowances) * MARTYR_RATE;  // 0.05% of gross + allowances
+  const ani     = (g - empSI)*12 - PERSONAL_EXP;
+  const {tax:annualTax, model, taxable, detail} = calcAnnualTax(ani);
+  const monthlyTax = annualTax/12;
+  const net = g - empSI - monthlyTax - martyr;
+  return {empSI,emprSI,martyr,monthlyTax,annualTax,ani,taxable,model,detail,net,iw};
+}
+
+// نفس الحساب بس بدون roundDown10 — للـ binary search بس
+function rawNetFromGross(g, allowances) {
+  allowances = allowances || 0;
+  const iw     = capWage(g);
+  const empSI  = iw * EMP_SI_RATE;
+  const martyr = (g + allowances) * MARTYR_RATE;
+  const ani    = (g - empSI)*12 - PERSONAL_EXP;
+  const {tax:annualTax} = calcAnnualTax(ani, true);  // useRaw=true
+  const monthlyTax = annualTax/12;
+  return g - empSI - monthlyTax - martyr;
+}
+
+// ═══════════════════════════════════════════════════════
+// BRACKET HTML
+// ═══════════════════════════════════════════════════════
+function bracketHTML(ani, taxable, monthlyTax, annualTax, model, detail) {
+  let h=`<div class="bracket-badge">Model ${model} · Law 7/2024</div><br>`;
+  h+=`Annual net income (pre-rounding): <strong>EGP ${fmt(ani)}</strong><br>`;
+  h+=`Taxable income (rounded ↓ nearest 10): <strong>EGP ${fmt(taxable)}</strong><br>`;
+  if(!detail.length) { h+=`→ <strong>Within tax-free band. No income tax.</strong>`; }
+  else {
+    detail.forEach(d=>{ h+=`→ EGP ${fmt(d.from)}–${fmt(d.to)} @ <strong>${(d.rate*100).toFixed(1)}%</strong> = EGP ${fmt(d.tax)}/yr<br>`; });
+    h+=`→ Annual tax: <strong>EGP ${fmt(annualTax)}</strong> · Monthly: <strong>EGP ${fmt(monthlyTax)}</strong>`;
+  }
+  return h;
+}
+
+// ═══════════════════════════════════════════════════════
+// EMERGENCY FUND ENGINE
+// ═══════════════════════════════════════════════════════
+const EF_CAP = 14500; // Emergency fund specific cap (different from SI max of 16700)
+
+function calcEmergencyFund(salary) {
+  const capped = Math.max(SI_MIN, Math.min(salary, EF_CAP));
+  const insurancePortion = capped * 0.03;
+  const base = 2540 + insurancePortion;
+  const rounded = roundNearest10(base);
+  const fund = rounded * 0.01;
+  return {capped, insurancePortion, base, rounded, fund};
+}
+
+// ═══════════════════════════════════════════════════════
+// UI STATE
+// ═══════════════════════════════════════════════════════
+let empMode = 'employee';
+const MODES = {
+  gross: {panel:'panelGross', btn:'modeGross', cls:'gold-active'},
+  net:   {panel:'panelNet',   btn:'modeNet',   cls:'blue-active'},
+};
+
+function switchMode(m) {
+  Object.entries(MODES).forEach(([key,v])=>{
+    document.getElementById(v.panel).style.display = key===m ? 'block':'none';
+    const btn = document.getElementById(v.btn);
+    btn.classList.remove('gold-active','blue-active','purple-active');
+    if(key===m) btn.classList.add(v.cls);
+  });
+}
+
+function setEmpMode(m) {
+  empMode=m;
+  document.getElementById('btnEmployee').classList.toggle('active', m==='employee');
+  document.getElementById('btnEmployer').classList.toggle('active', m==='employer');
+  document.getElementById('employerSection').style.display = m==='employer' ? 'block':'none';
+  if(document.getElementById('resultsGross').classList.contains('visible')) calculateGrossToNet();
+}
+
+// ═══════════════════════════════════════════════════════
+// ALLOWANCES STATE
+// ═══════════════════════════════════════════════════════
+// prefix 'g' = gross tab, 'n' = net tab
+const allowState = {
+  g: { on: false, items: [] },
+  n: { on: false, items: [] },
+};
+
+function toggleAllowances(pfx) {
+  const s = allowState[pfx];
+  s.on = !s.on;
+  const toggle = document.getElementById(pfx+'AllowanceToggle');
+  const fields  = document.getElementById(pfx+'AllowanceFields');
+  const badge   = document.getElementById(pfx+'AllowanceBadge');
+  toggle.classList.toggle('on', s.on);
+  fields.classList.toggle('open', s.on);
+  if(s.on && s.items.length===0) addAllowanceRow(pfx);
+  badge.style.display = s.on ? 'inline-block' : 'none';
+  updateAllowanceBadge(pfx);
+}
+
+function addAllowanceRow(pfx) {
+  const id = Date.now() + Math.random();
+  allowState[pfx].items.push({id, name:'', amount:0});
+  renderAllowanceList(pfx);
+}
+
+function removeAllowanceRow(pfx, id) {
+  allowState[pfx].items = allowState[pfx].items.filter(a=>a.id!==id);
+  renderAllowanceList(pfx);
+  updateAllowanceBadge(pfx);
+}
+
+function renderAllowanceList(pfx) {
+  const container = document.getElementById(pfx+'AllowanceList');
+  container.innerHTML = '';
+  allowState[pfx].items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'allowance-row-item';
+    div.innerHTML = `
+      <input type="text" placeholder="Name (e.g. Housing)" value="${item.name}"
+        oninput="allowState['${pfx}'].items.find(a=>a.id==${item.id}).name=this.value; updateAllowanceBadge('${pfx}')" />
+      <div class="allowance-amt-wrap">
+        <span>EGP</span>
+        <input type="number" placeholder="0" value="${item.amount||''}" min="0" step="100"
+          oninput="allowState['${pfx}'].items.find(a=>a.id==${item.id}).amount=parseFloat(this.value)||0; updateAllowanceBadge('${pfx}')" />
+      </div>
+      <button class="allowance-remove" onclick="removeAllowanceRow('${pfx}',${item.id})" title="Remove">×</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function getTotalAllowances(pfx) {
+  const s = allowState[pfx];
+  if(!s.on) return 0;
+  return s.items.reduce((sum,a)=>sum+(parseFloat(a.amount)||0), 0);
+}
+
+function updateAllowanceBadge(pfx) {
+  const total = getTotalAllowances(pfx);
+  const badge = document.getElementById(pfx+'AllowanceBadge');
+  badge.textContent = 'EGP '+fmt(total);
+}
+
+function getAllowanceNames(pfx) {
+  return allowState[pfx].items.filter(a=>a.amount>0).map(a=>a.name||'Unnamed').join(', ');
+}
+
+// ═══════════════════════════════════════════════════════
+// VARIABLE PAY STATE
+// ═══════════════════════════════════════════════════════
+const varState = { on: false, pct: 10, months: 3, selectedMonth: 1 };
+
+function toggleVariable() {
+  varState.on = !varState.on;
+  const toggle = document.getElementById('varToggle');
+  const fields  = document.getElementById('varFields');
+  const badge   = document.getElementById('varBadge');
+  toggle.classList.toggle('on', varState.on);
+  fields.classList.toggle('open', varState.on);
+  badge.style.display = varState.on ? 'inline-block' : 'none';
+  if(varState.on) { updateVarBadge(); renderVarMonthBtns(); }
+}
+
+function updateVarBadge() {
+  varState.pct    = parseFloat(document.getElementById('varPct').value)    || 10;
+  varState.months = parseInt(document.getElementById('varMonths').value)   || 3;
+  // clamp selectedMonth
+  if(varState.selectedMonth > varState.months) varState.selectedMonth = varState.months;
+  document.getElementById('varBadge').textContent = varState.pct + '%';
+  renderVarMonthBtns();
+}
+
+function renderVarMonthBtns() {
+  const n   = varState.months;
+  const pct = varState.pct;
+  const container = document.getElementById('varMonthBtns');
+  container.innerHTML = '';
+  // Monthly button (any non-last month)
+  const btnMonthly = document.createElement('button');
+  btnMonthly.className = 'var-month-btn' + (varState.selectedMonth !== n ? ' active' : '');
+  btnMonthly.innerHTML = `Monthly<br><span style="font-size:9px;opacity:0.75">${100-pct}% paid</span>`;
+  btnMonthly.onclick = () => { varState.selectedMonth = 1; renderVarMonthBtns(); updateVarInfoBox(); };
+  container.appendChild(btnMonthly);
+
+  // Quarterly button (last month)
+  const btnQuarterly = document.createElement('button');
+  btnQuarterly.className = 'var-month-btn' + (varState.selectedMonth === n ? ' active' : '');
+  btnQuarterly.innerHTML = `Quarterly<br><span style="font-size:9px;opacity:0.75">${100-pct}% + ${n*pct}%</span>`;
+  btnQuarterly.onclick = () => { varState.selectedMonth = n; renderVarMonthBtns(); updateVarInfoBox(); };
+  container.appendChild(btnQuarterly);
+  updateVarInfoBox();
+}
+
+function updateVarInfoBox() {
+  const box = document.getElementById('varInfoBox');
+  if(!varState.on) return;
+  const pct = varState.pct;
+  const n   = varState.months;
+  const m   = varState.selectedMonth;
+  const isLast = m === n;
+  if(isLast) {
+    box.textContent = `Quarterly payout: SI on ${100-pct}% • Tax on ${100-pct}% + ${n*pct}% = ${100-pct+(n)*pct}% of gross.`;
+  } else {
+    box.textContent = `Monthly: SI & tax on ${100-pct}% of gross only. ${pct}% gross is held back until the quarterly payout.`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// CALC 1 · GROSS → NET
+// ═══════════════════════════════════════════════════════
+function calculateGrossToNet() {
+  const gross = parseFloat(document.getElementById('grossInput').value);
+  if(!gross||gross<=0){alert('Please enter a valid gross salary.');return;}
+
+  const allowances = getTotalAllowances('g');
+
+  if(!varState.on) {
+    // ── Standard (no variable pay) ──
+    const {empSI,emprSI,martyr,monthlyTax,annualTax,ani,taxable,model,detail,net,iw} = deductionsFromGross(gross, allowances);
+    const finalNet = net + allowances;
+
+    document.getElementById('rGross').textContent      = 'EGP '+fmt(gross);
+    document.getElementById('rSI').textContent         = '− EGP '+fmt(empSI);
+    document.getElementById('rTax').textContent        = '− EGP '+fmt(monthlyTax);
+    document.getElementById('rMartyr').textContent     = '− EGP '+fmt(martyr);
+    document.getElementById('rEmployerSI').textContent = 'EGP '+fmt(emprSI);
+    document.getElementById('rTotalCost').textContent  = 'EGP '+fmt(gross+emprSI+allowances);
+    document.getElementById('rNet').textContent        = fmt(finalNet);
+    document.getElementById('rNetPct').textContent     = (finalNet/(gross+allowances)*100).toFixed(1)+'% of total package'
+      +(allowances>0?` · incl. EGP ${fmt(allowances)} allowances`:' of gross salary');
+
+    if(allowances>0) {
+      document.getElementById('rAllowanceRow').style.display='flex';
+      document.getElementById('rAllowanceAmt').textContent='+ EGP '+fmt(allowances);
+      document.getElementById('rAllowanceSub').textContent=getAllowanceNames('g')||'non-taxable · added to net';
+    } else {
+      document.getElementById('rAllowanceRow').style.display='none';
+    }
+    document.getElementById('rVarHeldRow').style.display   = 'none';
+    document.getElementById('rVarPayoutRow').style.display = 'none';
+    document.getElementById('rVarNote').style.display      = 'none';
+
+    let siNote=`11% of EGP ${fmt(iw)}`;
+    if(gross<SI_MIN) siNote+=` (minimum floor applied)`;
+    else if(gross>SI_MAX) siNote+=` (maximum ceiling applied)`;
+    document.getElementById('rSINote').textContent    = siNote;
+    document.getElementById('rTaxNote').textContent   = `Model ${model} · Taxable: EGP ${fmt(taxable)}`;
+    document.getElementById('rBracketInfo').innerHTML = bracketHTML(ani,taxable,monthlyTax,annualTax,model,detail);
+    document.getElementById('barNet').style.flex    = Math.max(net,0)/gross;
+    document.getElementById('barSI').style.flex     = empSI/gross;
+    document.getElementById('barTax').style.flex    = monthlyTax/gross;
+    document.getElementById('barMartyr').style.flex = martyr/gross;
+
+  } else {
+    // ── Variable Pay active ──
+    const pct    = varState.pct / 100;           // e.g. 0.10
+    const n      = varState.months;              // e.g. 3
+    const m      = varState.selectedMonth;
+    const isLast = m === n;
+
+    if (!isLast) {
+      // ── MONTHLY: SI & tax on 90% of gross only ──
+      const monthlyGross = gross * (1 - pct);    // e.g. 9,000
+      const {empSI,emprSI,martyr,monthlyTax,annualTax,ani,taxable,model,detail,net,iw} = deductionsFromGross(monthlyGross, allowances);
+      const finalNet = net + allowances;
+
+      document.getElementById('rGross').textContent      = `EGP ${fmt(gross)} → paid EGP ${fmt(monthlyGross)} (${100-varState.pct}%)`;
+      document.getElementById('rSI').textContent         = '− EGP '+fmt(empSI);
+      document.getElementById('rTax').textContent        = '− EGP '+fmt(monthlyTax);
+      document.getElementById('rMartyr').textContent     = '− EGP '+fmt(martyr);
+      document.getElementById('rEmployerSI').textContent = 'EGP '+fmt(emprSI);
+      document.getElementById('rTotalCost').textContent  = 'EGP '+fmt(gross+emprSI+allowances);
+      document.getElementById('rNet').textContent        = fmt(finalNet);
+      document.getElementById('rNetPct').textContent     = `Monthly · ${100-varState.pct}% of gross · EGP ${fmt(gross*pct)} held back`;
+      document.getElementById('rVarNote').style.display  = 'block';
+      document.getElementById('rVarNote').textContent    = `EGP ${fmt(gross*pct)} × ${n} months = EGP ${fmt(gross*pct*(n))} released on month ${n}`;
+
+      document.getElementById('rVarHeldRow').style.display   = 'flex';
+      document.getElementById('rVarPayoutRow').style.display = 'none';
+      document.getElementById('rVarHeldLabel').textContent   = `Variable ${varState.pct}% (held back)`;
+      document.getElementById('rVarHeldAmt').textContent     = `− EGP ${fmt(gross*pct)}`;
+      document.getElementById('rVarHeldSub').textContent     = `not paid this month · released in month ${n}`;
+
+      let siNote=`11% of EGP ${fmt(iw)} (${100-varState.pct}% of gross)`;
+      if(monthlyGross<SI_MIN) siNote+=` (min floor applied)`;
+      else if(monthlyGross>SI_MAX) siNote+=` (max ceiling applied)`;
+      document.getElementById('rSINote').textContent    = siNote;
+      document.getElementById('rTaxNote').textContent   = `Model ${model} · Taxable: EGP ${fmt(taxable)}`;
+      document.getElementById('rBracketInfo').innerHTML = bracketHTML(ani,taxable,monthlyTax,annualTax,model,detail);
+      document.getElementById('barNet').style.flex    = Math.max(net,0)/gross;
+      document.getElementById('barSI').style.flex     = empSI/gross;
+      document.getElementById('barTax').style.flex    = monthlyTax/gross;
+      document.getElementById('barMartyr').style.flex = martyr/gross;
+
+    } else {
+      // ── QUARTERLY: SI on 90% only, tax on full 120% (90% + 3×10%) ──
+      const monthlyGross   = gross * (1 - pct);              // 90% → SI basis
+      const totalHeldGross = gross * pct * (n);          // e.g. 3×10% = 30%
+      const quarterlyGross = monthlyGross + totalHeldGross;  // e.g. 120% of gross
+
+      // SI only on 90%
+      const iw     = capWage(monthlyGross);
+      const empSI  = iw * EMP_SI_RATE;
+      const emprSI = iw * EMPR_SI_RATE;
+      const martyr = (quarterlyGross + allowances) * MARTYR_RATE;  // 0.05% of quarterly gross + allowances
+
+      // Tax on full 120% (quarterly gross minus SI, annualised)
+      const ani     = (quarterlyGross - empSI) * 12 - PERSONAL_EXP;
+      const taxResult = calcAnnualTax(Math.max(roundDown10(ani), 0));
+      const monthlyTax = taxResult.tax / 12;
+      const annualTax  = taxResult.tax;
+      const taxable    = taxResult.taxable;
+      const model      = taxResult.model;
+      const detail     = taxResult.detail;
+
+      const net      = quarterlyGross - empSI - monthlyTax - martyr;
+      const finalNet = net + allowances;
+
+      document.getElementById('rGross').textContent      = `EGP ${fmt(gross)} → quarterly EGP ${fmt(quarterlyGross)} (${100-varState.pct}% + ${(n)*varState.pct}%)`;
+      document.getElementById('rSI').textContent         = `− EGP ${fmt(empSI)} (on ${100-varState.pct}% only)`;
+      document.getElementById('rTax').textContent        = `− EGP ${fmt(monthlyTax)} (on EGP ${fmt(quarterlyGross)})`;
+      document.getElementById('rMartyr').textContent     = '− EGP '+fmt(martyr);
+      document.getElementById('rEmployerSI').textContent = 'EGP '+fmt(emprSI);
+      document.getElementById('rTotalCost').textContent  = 'EGP '+fmt(gross+emprSI+allowances);
+      document.getElementById('rNet').textContent        = fmt(finalNet);
+      document.getElementById('rNetPct').textContent     = `Quarterly · ${100-varState.pct}% + ${(n)*varState.pct}% held-back payout`;
+      document.getElementById('rVarNote').style.display  = 'block';
+      document.getElementById('rVarNote').textContent    = `SI on EGP ${fmt(monthlyGross)} · Tax on EGP ${fmt(quarterlyGross)}`;
+
+      document.getElementById('rVarHeldRow').style.display   = 'none';
+      document.getElementById('rVarPayoutRow').style.display = 'flex';
+      document.getElementById('rVarPayoutLabel').textContent = `Held-back Payout (${(n)*varState.pct}%)`;
+      document.getElementById('rVarPayoutAmt').textContent   = `+ EGP ${fmt(totalHeldGross)} gross`;
+      document.getElementById('rVarPayoutSub').textContent   = `${n} × EGP ${fmt(gross*pct)} · no SI · tax included above`;
+
+      let siNote=`11% of EGP ${fmt(iw)} (${100-varState.pct}% of gross · SI not applied on held-back)`;
+      if(monthlyGross<SI_MIN) siNote+=` (min floor applied)`;
+      else if(monthlyGross>SI_MAX) siNote+=` (max ceiling applied)`;
+      document.getElementById('rSINote').textContent    = siNote;
+      document.getElementById('rTaxNote').textContent   = `Model ${model} · Taxable: EGP ${fmt(taxable)}`;
+      document.getElementById('rBracketInfo').innerHTML = bracketHTML(ani,taxable,monthlyTax,annualTax,model,detail);
+      document.getElementById('barNet').style.flex    = Math.max(net,0)/quarterlyGross;
+      document.getElementById('barSI').style.flex     = empSI/quarterlyGross;
+      document.getElementById('barTax').style.flex    = monthlyTax/quarterlyGross;
+      document.getElementById('barMartyr').style.flex = martyr/quarterlyGross;
+    }
+
+    if(allowances>0) {
+      document.getElementById('rAllowanceRow').style.display='flex';
+      document.getElementById('rAllowanceAmt').textContent='+ EGP '+fmt(allowances);
+      document.getElementById('rAllowanceSub').textContent=getAllowanceNames('g')||'non-taxable · added to net';
+    } else {
+      document.getElementById('rAllowanceRow').style.display='none';
+    }
+  }
+
+  const r=document.getElementById('resultsGross');
+  r.classList.add('visible');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ═══════════════════════════════════════════════════════
+// CALC 2 · NET → GROSS (binary search)
+// ═══════════════════════════════════════════════════════
+function calculateNetToGross() {
+  const desiredNet = parseFloat(document.getElementById('netInput').value);
+  if(!desiredNet||desiredNet<=0){alert('Please enter a valid net salary.');return;}
+
+  const allowances = getTotalAllowances('n');
+  // The salary-only net needed = desiredNet minus allowances (allowances come on top for free)
+  const salaryNetTarget = Math.max(desiredNet - allowances, 0);
+
+  // Binary search: نبحث عن أقل gross بيدي displayed net >= target
+  const target = salaryNetTarget || desiredNet;
+  const displayNet = g => Math.round(deductionsFromGross(g, allowances).net * 100) / 100;
+  let lo=target||1, hi=(target||desiredNet)*4;
+  while(displayNet(hi) < target) hi*=2;
+  for(let i=0;i<500;i++){
+    const mid=(lo+hi)/2;
+    if(displayNet(mid) < target) lo=mid; else hi=mid;
+    if(hi-lo<0.00001) break;
+  }
+  const gross = Math.round((lo+hi)/2 * 100) / 100;
+  const {empSI,emprSI,martyr,monthlyTax,annualTax,ani,taxable,model,detail,net,iw} = deductionsFromGross(gross, allowances);
+  const finalNet = net + allowances;
+
+  document.getElementById('rnGross').textContent      = 'EGP '+fmt(gross);
+  document.getElementById('rnGrossHero').textContent  = fmt(gross);
+  document.getElementById('rnSI').textContent         = '− EGP '+fmt(empSI);
+  document.getElementById('rnTax').textContent        = '− EGP '+fmt(monthlyTax);
+  document.getElementById('rnMartyr').textContent     = '− EGP '+fmt(martyr);
+  document.getElementById('rnEmployerSI').textContent = 'EGP '+fmt(emprSI);
+  document.getElementById('rnTotalCost').textContent  = 'EGP '+fmt(gross+emprSI+allowances);
+  document.getElementById('rnVerify').textContent     = `Salary net: EGP ${fmt(net)}`
+    +(allowances>0 ? ` + EGP ${fmt(allowances)} allowances = EGP ${fmt(finalNet)}` : '');
+
+  // Allowance row
+  if(allowances>0) {
+    document.getElementById('rnAllowanceRow').style.display = 'flex';
+    document.getElementById('rnAllowanceAmt').textContent   = '+ EGP '+fmt(allowances);
+    document.getElementById('rnAllowanceSub').textContent   = getAllowanceNames('n') || 'non-taxable · added to net';
+    document.getElementById('rnAllowanceNote').style.display = 'block';
+    document.getElementById('rnAllowanceNote').textContent  = `Total take-home: EGP ${fmt(finalNet)} (salary net + allowances)`;
+  } else {
+    document.getElementById('rnAllowanceRow').style.display  = 'none';
+    document.getElementById('rnAllowanceNote').style.display = 'none';
+  }
+
+  let siNote=`11% of EGP ${fmt(iw)}`;
+  if(gross<SI_MIN) siNote+=` (min floor applied)`;
+  else if(gross>SI_MAX) siNote+=` (max ceiling applied)`;
+  document.getElementById('rnSINote').textContent    = siNote;
+  document.getElementById('rnTaxNote').textContent   = `Model ${model} · Taxable: EGP ${fmt(taxable)}`;
+  document.getElementById('rnBracketInfo').innerHTML = bracketHTML(ani,taxable,monthlyTax,annualTax,model,detail);
+
+  const r=document.getElementById('resultsNet');
+  r.classList.add('visible');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Enter keys
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('grossInput').addEventListener('keydown',e=>{if(e.key==='Enter')calculateGrossToNet();});
+  document.getElementById('netInput').addEventListener('keydown',  e=>{if(e.key==='Enter')calculateNetToGross();});
+});
+</script>
+
+<!-- ============================================================
+     PASSWORD SCREEN — PASTE BEFORE </body>  TO ENABLE
+     TO REMOVE: delete everything from this comment to </body>
+     ============================================================ -->
+<style>
+#_pwOverlay{
+  position:fixed;inset:0;background:#f5f5f0;
+  display:flex;align-items:center;justify-content:center;z-index:99999;
+}
+#_pwBox{
+  background:#e8e8e3;border:1px solid #d0d0c8;border-radius:14px;
+  padding:40px 36px;text-align:center;width:320px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.10);
+}
+#_pwBox h2{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;
+  letter-spacing:2px;color:#0070ba;text-transform:uppercase;margin-bottom:6px;
+}
+#_pwBox p{font-size:12px;color:#888882;margin-bottom:20px;font-family:'IBM Plex Sans',sans-serif;}
+#_pwInput{
+  width:100%;padding:12px 16px;border-radius:8px;
+  border:1px solid #c8c8c0;background:#f0f0eb;
+  font-family:'IBM Plex Mono',monospace;font-size:16px;
+  text-align:center;letter-spacing:4px;outline:none;
+  color:#111;margin-bottom:12px;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+#_pwInput:focus{border-color:#0070ba;box-shadow:0 0 0 3px rgba(0,112,186,0.12);}
+#_pwInput.shake{
+  animation:_shake 0.4s ease;
+  border-color:#c0392b!important;
+  box-shadow:0 0 0 3px rgba(192,57,43,0.12)!important;
+}
+@keyframes _shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-6px)}
+  80%{transform:translateX(6px)}
+}
+#_pwBtn{
+  width:100%;padding:13px;background:#0070ba;color:#fff;
+  border:none;border-radius:8px;font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+}
+#_pwBtn:hover{filter:brightness(1.1);}
+#_pwErr{font-size:11px;color:#c0392b;font-family:'IBM Plex Mono',monospace;min-height:16px;margin-top:6px;}
+</style>
+
+<div id="_pwOverlay">
+  <div id="_pwBox">
+    <h2>Fawry HR</h2>
+    <p>Enter password to continue</p>
+    <input type="password" id="_pwInput" placeholder="••••••••" maxlength="32"
+      onkeydown="if(event.key==='Enter')_checkPw()"/>
+    <div id="_pwErr"></div>
+    <button id="_pwBtn" onclick="_checkPw()">&#9654; Unlock</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   TO CHANGE PASSWORD:
+   1. Go to: https://emn178.github.io/online-tools/sha256.html
+   2. Type your new password in the "Input" box
+   3. Copy the "Output" (long string of letters & numbers)
+   4. Open this file in Notepad → Ctrl+H (Find & Replace)
+      Find:    dbf67a4c96de1df2ce890a0e6a68a29934e3f25aeea73a0139a90f0286705145
+      Replace: (paste new hash here)
+   5. Save the file
+   ============================================================ */
+
+var _HASH = "84018b2d0e7fb5bd2e03e67b4f5469ba28510b475e60cfc82a90d33bbcb2a786";
+
+/* ============================================================ */
+(function(){
+  async function _checkPw(){
+    var v = document.getElementById('_pwInput').value;
+    var buf = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    var hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===_HASH){
+      document.getElementById('_pwOverlay').style.display='none';
+    } else {
+      var inp=document.getElementById('_pwInput');
+      var err=document.getElementById('_pwErr');
+      inp.classList.remove('shake');
+      void inp.offsetWidth;
+      inp.classList.add('shake');
+      err.textContent='Incorrect password';
+      inp.value='';
+      setTimeout(function(){inp.classList.remove('shake');err.textContent='';},2000);
+    }
+  }
+  window._checkPw=_checkPw;
+})();
+</script>
+<!-- ============================================================
+     END OF PASSWORD SCREEN
+     ============================================================ -->
+
+</body>
+</html>
